@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14432A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Nirmal Beej" />
+  <title>Nirmal Beej Bhandar App | Branded Seeds, Pesticides, Khad & Drip</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F5EE;
+      --bg-white: #FFFFFF;
+      --green-dark: #14432A;
+      --green-primary: #1B7A43;
+      --green-light: #E6F2EB;
+      --lime-accent: #C7E876;
+      --gold-badge: #FEF3C7;
+      --gold-text: #92400E;
+      --brand-bg: #18261E;
+      --warn-bg: #FFEDD5;
+      --warn-text: #9A3412;
+      --red-low: #FEE2E2;
+      --red-text: #991B1B;
+      --text-dark: #18261E;
+      --text-muted: #4E5D54;
+      --border-soft: #DCE2DA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.45;
+      padding-bottom: 78px;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: var(--green-dark);
+      color: #E8F0EB;
+      font-size: 11px;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-circle {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--lime-accent); color: var(--green-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; font-weight: 700; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; line-height: 1.2; }
+    .brand span { font-size: 11px; color: var(--text-muted); display: block; }
+
+    .install-btn {
+      background: var(--green-dark);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Hero Banner */
+    .trust-banner {
+      background: linear-gradient(135deg, #14432A 0%, #1B7A43 100%);
+      color: #fff;
+      padding: 18px 14px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .trust-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+    .trust-banner p { font-size: 12.5px; color: #D8EAE0; margin-bottom: 12px; }
+    .guarantee-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .controls {
+      padding: 14px;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .search-box {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: #FAFBF9;
+    }
+    .stock-select {
+      padding: 0 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #FAFBF9;
+      color: var(--text-dark);
+    }
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter-btn {
+      padding: 6px 13px;
+      border-radius: 20px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--green-primary);
+      color: #fff;
+      border-color: var(--green-primary);
+    }
+
+    /* Stock Summary */
+    .stock-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Product Cards Grid */
+    .grid {
+      padding: 10px 14px 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card-img-wrap {
+      position: relative;
+      height: 155px;
+      background: #E9EFEA;
+      overflow: hidden;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand-chip {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--brand-bg);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      letter-spacing: 0.3px;
+    }
+    .cat-chip {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.92);
+      color: var(--green-dark);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .gov-badge {
+      background: var(--gold-badge);
+      color: var(--gold-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+    }
+    .stock-badge {
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+    }
+    .stock-badge.low {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .stock-badge.out {
+      background: var(--red-low);
+      color: var(--red-text);
+    }
+    .card h3 { font-size: 15.5px; font-weight: 700; color: var(--text-dark); }
+    .hindi-name { font-size: 13px; color: var(--green-primary); font-weight: 600; margin: 2px 0 8px; }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      margin-top: 6px;
+    }
+    .price { font-size: 19px; font-weight: 700; color: var(--green-dark); }
+    .price small { font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+
+    .order-btn {
+      background: var(--green-primary);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .order-btn.notify {
+      background: #4E5D54;
+    }
+
+    footer {
+      background: var(--green-dark);
+      color: #C7D8CE;
+      text-align: center;
+      padding: 22px 14px;
+      font-size: 12px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      z-index: 100;
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.14);
+    }
+    .sticky-wa {
+      background: var(--green-primary);
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .sticky-call {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>* EST. 2000 • NIMMI, BHURKUNDA</span>
+    <span>GOVT. APPROVED • ORIGINAL SEALED PACK</span>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo-circle">🌱</div>
+        <div>
+          <h1>Nirmal Beej Bhandar</h1>
+          <span>निर्मल बीज भंडार • लाइव स्टॉक व रेट ऐप</span>
+        </div>
+      </div>
+      <button class="install-btn" onclick="installApp()">📲 Install App</button>
+    </div>
+  </header>
+
+  <div class="trust-banner">
+    <div class="container">
+      <h2>Branded Agri Store — Live Stock &amp; Rates</h2>
+      <p>शीर्ष कंपनियों के प्रमाणित बीज, कीटनाशक, रासायनिक व जैविक खाद, मल्चिंग और ड्रिप पाइप व बल्ब।</p>
+      <div class="guarantee-pills">
+        <span class="pill">✅ Govt. Approved &amp; Licensed</span>
+        <span class="pill">🛡️ Original Sealed Packing</span>
+        <span class="pill">📦 Real-Time Stock Status</span>
+        <span class="pill">🧾 Pukka Bill Available</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="container">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 ब्रांड या वैरायटी खोजें: Coragen, Confidor, Nativo, Abhinav, Saaho, VNR-212, IFFCO..." oninput="renderProducts()" />
+        <select id="stockFilter" class="stock-select" onchange="renderProducts()">
+          <option value="all">सभी स्टॉक</option>
+          <option value="in">स्टॉक में है</option>
+          <option value="out">स्टॉक ख़त्म</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="setCategory('All', this)">सभी (All)</button>
+        <button class="filter-btn" onclick="setCategory('Pesticides', this)">🛡️ Pesticides (दवाई)</button>
+        <button class="filter-btn" onclick="setCategory('Fertilizers', this)">🧪 Fertilizers (खाद)</button>
+        <button class="filter-btn" onclick="setCategory('Organic & Jaivik', this)">🌿 जैविक / Organic खाद</button>
+        <button class="filter-btn" onclick="setCategory('Seeds', this)">🌾 Seeds (बीज)</button>
+        <button class="filter-btn" onclick="setCategory('Drip & Mulching', this)">💧 Drip Pipe &amp; Mulching</button>
+        <button class="filter-btn" onclick="setCategory('Drip Valves & Tools', this)">🔧 ड्रिप बल्ब व स्प्रे पंप</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stock-summary">
+      <span id="itemCount">Loading products...</span>
+      <span id="inStockSummary">🟢 स्टॉक अपडेटेड</span>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+
+  <footer>
+    <p><strong>Nirmal Beej Bhandar (Est. 2000)</strong> — Village Nimmi, Kanshitola, Bhurkunda, Ramgarh</p>
+    <p style="margin-top:4px;">अनुमानित बाज़ार दरें (Indicative Rates) • प्रमाणित उत्पाद • संपर्क: +91 9931306130</p>
+  </footer>
+
+  <div class="sticky-bar">
+    <a href="https://wa.me/919931306130?text=Namaste%20Nirmal%20Beej%20Bhandar%2C%20mujhe%20stock%20aur%20rate%20ki%20jankari%20chahiye." target="_blank" class="sticky-wa">💬 WhatsApp Order</a>
+    <a href="tel:+919931306130" class="sticky-call">📞 Call: 9931306130</a>
+  </div>
+
+  <script>
+    // यहाँ अपनी Google Sheet का Published CSV लिंक पेस्ट करें (वरना नीचे वाले सभी 34 ब्रांडेड उत्पाद दिखेंगे)
+    const GOOGLE_SHEET_CSV_URL = "PASTE_YOUR_GOOGLE_SHEET_CSV_LINK_HERE";
+
+    const CAT_IMAGES = {
+      "Pesticides": "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&w=600&q=80",
+      "Fertilizers": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80",
+      "Organic & Jaivik": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80",
+      "Seeds": "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80",
+      "Drip & Mulching": "https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?auto=format&fit=crop&w=600&q=80",
+      "Drip Valves & Tools": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80"
+    };
+
+    const DEFAULT_PRODUCTS = [
+      // --- PESTICIDES (कंपनी + असली कमर्शियल प्रोडक्ट नाम) ---
+      { id: 1, brand: "FMC", productName: "Coragen (150 ml)", hindiName: "कोराजन — फल व तना छेदक इल्ली की सबसे भरोसेमंद दवाई", category: "Pesticides", price: "~890", unit: "प्रति बोतल", stock: 18, badge: "CIB Govt. Approved • Original", image: "" },
+      { id: 2, brand: "Syngenta", productName: "Amistar Top (250 ml)", hindiName: "एमिस्टार टॉप — झुलसा और पत्ती धब्बा फफूंदनाशक", category: "Pesticides", price: "~680", unit: "प्रति बोतल", stock: 22, badge: "CIB Approved • Sealed Pack", image: "" },
+      { id: 3, brand: "Syngenta", productName: "Ridomil Gold (250 g)", hindiName: "रिडोमिल गोल्ड — जड़ सड़न और पछेती झुलसा नियंत्रण", category: "Pesticides", price: "~490", unit: "प्रति पैक", stock: 16, badge: "CIB Govt. Approved • Original", image: "" },
+      { id: 4, brand: "Syngenta", productName: "Karaté Insecticide (250 ml)", hindiName: "कराटे — सब्ज़ियों व धान के कीट नियंत्रण हेतु", category: "Pesticides", price: "~310", unit: "प्रति बोतल", stock: 0, badge: "CIB Approved • Original", image: "" },
+      { id: 5, brand: "Bayer", productName: "Confidor (250 ml)", hindiName: "कॉन्फिडोर — माहू, तेला और सफेद मक्खी नियंत्रण", category: "Pesticides", price: "~420", unit: "प्रति बोतल", stock: 28, badge: "Govt. Approved • Sealed Pack", image: "" },
+      { id: 6, brand: "Bayer", productName: "Solomon (250 ml)", hindiName: "सोलोमन — रस चूसक कीट व इल्ली दोनों के लिए", category: "Pesticides", price: "~640", unit: "प्रति बोतल", stock: 14, badge: "CIB Approved • Original", image: "" },
+      { id: 7, brand: "Bayer", productName: "Nativo Fungicide (100 g)", hindiName: "नेटिवो — धान व सब्ज़ियों के फफूंद रोगों की असरदार दवाई", category: "Pesticides", price: "~590", unit: "प्रति पैक", stock: 20, badge: "CIB Govt. Approved • Sealed", image: "" },
+      { id: 8, brand: "Bayer", productName: "Roundup Herbicide (1 Litre)", hindiName: "राउंडअप — मेड़ व खाली खेत से खरपतवार सफ़ाया", category: "Pesticides", price: "~530", unit: "प्रति लीटर", stock: 24, badge: "Govt. Approved • Sealed", image: "" },
+      { id: 9, brand: "UPL", productName: "Saaf Fungicide (500 g)", hindiName: "यूपीएल साफ़ — जड़ सड़न व फफूंद रोग नाशक", category: "Pesticides", price: "~340", unit: "प्रति पैक", stock: 35, badge: "Govt. Approved • Original", image: "" },
+      { id: 10, brand: "UPL", productName: "Ulala Insecticide (80 g)", hindiName: "यूपीएल उलाला — तेला, माहू व सफेद मक्खी के लिए", category: "Pesticides", price: "~520", unit: "प्रति पैक", stock: 15, badge: "CIB Approved • Sealed Pack", image: "" },
+
+      // --- FERTILIZERS (रासायनिक व घुलनशील खाद) ---
+      { id: 11, brand: "IFFCO", productName: "Nano Urea Liquid (500 ml)", hindiName: "इफको नैनो यूरिया — एक बोरी यूरिया के बराबर असर", category: "Fertilizers", price: "~225", unit: "प्रति बोतल", stock: 55, badge: "Govt. Approved • Official Rate", image: "" },
+      { id: 12, brand: "IFFCO", productName: "DAP 18-46-0 Fertilizer (50 kg)", hindiName: "इफको डीएपी खाद — मज़बूत जड़ और भरपूर पैदावार", category: "Fertilizers", price: "~1,350", unit: "प्रति बोरी", stock: 42, badge: "Govt. Approved • Original", image: "" },
+      { id: 13, brand: "Chambal Uttam", productName: "Neem Coated Urea (45 kg)", hindiName: "उत्तम नीम कोटेड यूरिया खाद", category: "Fertilizers", price: "~270", unit: "प्रति बोरी", stock: 68, badge: "Govt. Approved • Sealed Bag", image: "" },
+      { id: 14, brand: "IPL", productName: "MOP Potash Fertilizer (50 kg)", hindiName: "आईपीएल पोटाश — दाने की चमक और वज़न बढ़ाने हेतु", category: "Fertilizers", price: "~1,650", unit: "प्रति बोरी", stock: 25, badge: "Govt. Approved • Original", image: "" },
+      { id: 15, brand: "Mahadhan", productName: "NPK 19:19:19 Soluble (1 kg)", hindiName: "महाधन घुलनशील NPK — ड्रिप और पत्तियों पर स्प्रे हेतु", category: "Fertilizers", price: "~165", unit: "प्रति पैक", stock: 48, badge: "FCO Certified • Sealed", image: "" },
+      { id: 16, brand: "Aries Agro", productName: "Agromin Max Micronutrient (5 kg)", hindiName: "एग्रोमिन मिक्स सूक्ष्म पोषक तत्व — पीलापन दूर करे", category: "Fertilizers", price: "~490", unit: "प्रति पैक", stock: 4, badge: "Govt. Approved • Certified", image: "" },
+
+      // --- ORGANIC & JAIVIK KHAD (जैविक खाद ब्रांड्स) ---
+      { id: 17, brand: "IFFCO", productName: "Sagarika Seaweed Granules (10 kg)", hindiName: "इफको सागरिका दानेदार — समुद्री शैवाल से बनी जैविक खाद", category: "Organic & Jaivik", price: "~430", unit: "प्रति बाल्टी/बोरी", stock: 34, badge: "Organic Certified • Govt. Approved", image: "" },
+      { id: 18, brand: "Multiplex", productName: "Annapurna Vermicompost (50 kg)", hindiName: "मल्टीप्लेक्स अन्नपूर्णा केंचुआ खाद — जैविक मिट्टी सुधारक", category: "Organic & Jaivik", price: "~480", unit: "प्रति बोरी", stock: 60, badge: "Organic Certified • Pure", image: "" },
+      { id: 19, brand: "Godrej Agrovet", productName: "Godrej Neem Cake Khad (40 kg)", hindiName: "गोदरेज नीम खली खाद — दीमक रोकथाम व जैविक पोषण", category: "Organic & Jaivik", price: "~720", unit: "प्रति बोरी", stock: 26, badge: "Pure Neem Cake • Certified", image: "" },
+      { id: 20, brand: "Dhanuka", productName: "Mycore Bio-Fertilizer (4 kg)", hindiName: "धनुका माइकोर — जड़ों के तेज़ विकास के लिए जैविक खाद", category: "Organic & Jaivik", price: "~560", unit: "प्रति पैक", stock: 19, badge: "Govt. Certified • Organic", image: "" },
+
+      // --- SEEDS (प्रमुख बीज ब्रांड्स व असली वैरायटी) ---
+      { id: 21, brand: "Bayer", productName: "Arize 6444 Gold Hybrid Paddy (6 kg)", hindiName: "बायर अराइज़ 6444 गोल्ड — सर्वाधिक बिकने वाला धान बीज", category: "Seeds", price: "~1,150", unit: "प्रति पैकेट", stock: 40, badge: "Govt. Approved • Certified Seed", image: "" },
+      { id: 22, brand: "Syngenta", productName: "Abhinav F1 Hybrid Tomato (10 g)", hindiName: "सिंजेंटा अभिनव टमाटर बीज — ठोस फल व अधिक उपज", category: "Seeds", price: "~460", unit: "प्रति पैकेट", stock: 50, badge: "Certified Seed • Sealed Pack", image: "" },
+      { id: 23, brand: "Syngenta", productName: "Saaho TO-3251 Tomato (10 g)", hindiName: "सिंजेंटा साहो टमाटर बीज — गर्मी व बरसात दोनों हेतु उपयुक्त", category: "Seeds", price: "~510", unit: "प्रति पैकेट", stock: 30, badge: "Govt. Approved • Original", image: "" },
+      { id: 24, brand: "Seminis", productName: "Ansal F1 Hybrid Tomato (10 g)", hindiName: "सेमिनिस अंसल टमाटर बीज — रोग प्रतिरोधक किस्म", category: "Seeds", price: "~440", unit: "प्रति पैकेट", stock: 32, badge: "Govt. Approved • Sealed Pack", image: "" },
+      { id: 25, brand: "VNR Seeds", productName: "VNR-212 Hybrid Brinjal (10 g)", hindiName: "वीएनआर-212 बैंगन बीज — लंबे चमकदार बैंगन की मशहूर किस्म", category: "Seeds", price: "~240", unit: "प्रति पैकेट", stock: 45, badge: "Certified Seed • Original", image: "" },
+      { id: 26, brand: "VNR Seeds", productName: "VNR Super 10 Hybrid Bhindi (100 g)", hindiName: "वीएनआर सुपर 10 भिंडी बीज — रोग प्रतिरोधक व मुलायम भिंडी", category: "Seeds", price: "~360", unit: "प्रति पैकेट", stock: 38, badge: "Govt. Approved • Certified", image: "" },
+      { id: 27, brand: "VNR Seeds", productName: "VNR Sunita Hybrid Chilli (10 g)", hindiName: "वीएनआर सुनीता हरी मिर्च बीज — तेज़ तीखापन व लंबी तुड़ाई", category: "Seeds", price: "~410", unit: "प्रति पैकेट", stock: 28, badge: "Certified Seed • Sealed Pack", image: "" },
+      { id: 28, brand: "Pioneer", productName: "P3396 Hybrid Maize / Makka (4 kg)", hindiName: "पायनियर P3396 हाइब्रिड मक्का बीज — मज़बूत भुट्टा व अधिक दाने", category: "Seeds", price: "~820", unit: "प्रति पैकेट", stock: 0, badge: "Govt. Approved • Original", image: "" },
+
+      // --- DRIP PIPE & MULCHING ---
+      { id: 29, brand: "Jain Irrigation", productName: "16mm Inline Drip Pipe (1000m Bundle)", hindiName: "जैन 16mm इनलाइन ड्रिप सिंचाई पाइप बंडल", category: "Drip & Mulching", price: "~7,800", unit: "प्रति बंडल", stock: 14, badge: "ISI & Govt. Approved • Original", image: "" },
+      { id: 30, brand: "Finolex Plasson", productName: "16mm Drip Lateral Roll (500m)", hindiName: "फिनोलेक्स ड्रिप लेटरल पाइप रोल", category: "Drip & Mulching", price: "~3,950", unit: "प्रति रोल", stock: 11, badge: "ISI Certified • Sealed Roll", image: "" },
+      { id: 31, brand: "Jain / Agritech", productName: "Silver-Black Mulching Sheet (25 Micron)", hindiName: "सिल्वर-ब्लैक मल्चिंग फिल्म रोल (400 मीटर)", category: "Drip & Mulching", price: "~1,850", unit: "प्रति रोल", stock: 22, badge: "UV Stabilized • Original", image: "" },
+
+      // --- DRIP VALVES (बल्ब) & TOOLS ---
+      { id: 32, brand: "Jain / Finolex", productName: "PVC Drip Ball Valve / कंट्रोल बल्ब (1.5\" - 2\")", hindiName: "ड्रिप सिंचाई कंट्रोल बल्ब (PVC Ball Valve / Cock)", category: "Drip Valves & Tools", price: "~180", unit: "प्रति पीस", stock: 45, badge: "Heavy Duty • Leak-Proof", image: "" },
+      { id: 33, brand: "Jain Irrigation", productName: "Grommet, Take-Off & End Cap Set (100 Pcs)", hindiName: "ग्रोमेट, टेक-ऑफ बल्ब और एंड कैप पूरा पैक", category: "Drip Valves & Tools", price: "~450", unit: "प्रति पैक (100 पीस)", stock: 30, badge: "ISI Original • Sealed", image: "" },
+      { id: 34, brand: "Jain Irrigation", productName: "Venturi Injector & Screen Filter Set", hindiName: "वेंचुरी (खाद चढ़ाने वाला) व स्क्रीन फ़िल्टर सेट", category: "Drip Valves & Tools", price: "~1,450", unit: "प्रति सेट", stock: 9, badge: "Govt. Approved • Original", image: "" },
+      { id: 35, brand: "Neptune / KisanKraft", productName: "16L Double-Motor Battery Spray Pump", hindiName: "16 लीटर डबल मोटर बैटरी स्प्रे पंप", category: "Drip Valves & Tools", price: "~2,850", unit: "प्रति पीस", stock: 7, badge: "1 Year Battery Warranty", image: "" }
+    ];
+
+    let allProducts = [...DEFAULT_PRODUCTS];
+    let selectedCategory = "All";
+    let deferredPrompt = null;
+
+    function parseCSV(text) {
+      const lines = text.trim().split("\n");
+      const headers = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
+      return lines.slice(1).map(line => {
+        const values = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(v => v.trim().replace(/^"|"$/g, ""));
+        const obj = {};
+        headers.forEach((h, i) => obj[h.toLowerCase()] = values[i] || "");
+        return {
+          id: obj.id,
+          brand: obj.brand || "Branded",
+          productName: obj.productname || obj.name,
+          hindiName: obj.hindiname,
+          category: obj.category,
+          price: obj.price,
+          unit: obj.unit,
+          stock: parseInt(obj.stock || "0", 10),
+          badge: obj.badge || "Govt. Approved • Original",
+          image: obj.image || ""
+        };
+      }).filter(item => item.productName);
+    }
+
+    async function loadStock() {
+      if (GOOGLE_SHEET_CSV_URL.startsWith("http")) {
+        try {
+          const res = await fetch(GOOGLE_SHEET_CSV_URL);
+          const csvText = await res.text();
+          const parsed = parseCSV(csvText);
+          if (parsed.length > 0) allProducts = parsed;
+        } catch (err) {
+          console.log("Using built-in branded catalogue");
+        }
+      }
+      renderProducts();
+    }
+
+    function setCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const stockMode = document.getElementById("stockFilter").value;
+      const grid = document.getElementById("productGrid");
+
+      const filtered = allProducts.filter(p => {
+        const matchCat = selectedCategory === "All" || p.category.toLowerCase() === selectedCategory.toLowerCase();
+        const matchStock = stockMode === "all" || (stockMode === "in" && p.stock > 0) || (stockMode === "out" && p.stock <= 0);
+        const matchSearch = !query ||
+          p.brand.toLowerCase().includes(query) ||
+          p.productName.toLowerCase().includes(query) ||
+          p.hindiName.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+        return matchCat && matchStock && matchSearch;
+      });
+
+      const inStockCount = filtered.filter(p => p.stock > 0).length;
+      document.getElementById("itemCount").textContent = `कुल ${filtered.length} ब्रांडेड उत्पाद`;
+      document.getElementById("inStockSummary").textContent = `🟢 ${inStockCount} स्टॉक में उपलब्ध`;
+
+      grid.innerHTML = filtered.map(p => {
+        const imgUrl = (p.image && p.image.startsWith("http")) ? p.image : (CAT_IMAGES[p.category] || CAT_IMAGES["Seeds"]);
+        let stockText = `📦 स्टॉक में: ${p.stock} उपलब्ध`;
+        let stockClass = "stock-badge";
+        if (p.stock <= 0) {
+          stockText = "❌ स्टॉक ख़त्म (ऑर्डर पर उपलब्ध)";
+          stockClass = "stock-badge out";
+        } else if (p.stock <= 5) {
+          stockText = `⚠️ कम स्टॉक: सिर्फ़ ${p.stock} बचे हैं`;
+          stockClass = "stock-badge low";
+        }
+
+        const waMsg = `Namaste Nirmal Beej Bhandar,\nMujhe is brand ke saman ki jankari chahiye:\n*${p.brand} - ${p.productName}*\n(${p.hindiName})\nRate: ₹${p.price} ${p.unit}\nKripya stock confirm karein.`;
+
+        return `
+          <div class="card">
+            <div class="card-img-wrap">
+              <img src="${imgUrl}" alt="${p.brand} ${p.productName}" loading="lazy" />
+              <span class="brand-chip">${p.brand}</span>
+              <span class="cat-chip">${p.category}</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="badge-row">
+                  <span class="gov-badge">🛡️ ${p.badge}</span>
+                  <span class="${stockClass}">${stockText}</span>
+                </div>
+                <h3>${p.brand} ${p.productName}</h3>
+                <div class="hindi-name">${p.hindiName}</div>
+              </div>
+              <div class="price-row">
+                <div class="price">₹${p.price} <small>${p.unit}</small></div>
+                <a href="https://wa.me/919931306130?text=${encodeURIComponent(waMsg)}" target="_blank" class="order-btn ${p.stock <= 0 ? 'notify' : ''}">
+                  ${p.stock > 0 ? 'Book on WhatsApp' : 'Ask Availability'}
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+      } else {
+        alert("अपने फ़ोन में Nirmal Beej Bhandar ऐप इंस्टॉल करने के लिए:\n\n1. ऊपर Chrome में तीन डॉट्स (⋮) दबाएं।\n2. 'Add to Home screen' या 'Install app' चुनें।\n\nतुरंत यह ऐप आपके फ़ोन की होम स्क्रीन पर आ जाएगा!");
+      }
+    }
+
+    loadStock();
+  </script>
+</body>
+</html>
